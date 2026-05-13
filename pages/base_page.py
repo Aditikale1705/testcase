@@ -6,7 +6,7 @@ class BasePage:
         self.page = page
 
     def goto(self, url: str):
-        self.page.goto(url, wait_until="networkidle")
+        self.page.goto(url, wait_until="domcontentloaded")
 
     def wait_for_selector(self, selector: str, timeout: int = 10_000):
         return self.page.wait_for_selector(selector, timeout=timeout)
