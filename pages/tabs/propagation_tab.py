@@ -2,6 +2,10 @@ class PropagationTab:
     def __init__(self, frame_locator):
         self.frame = frame_locator
 
+    def wait_for_ready(self):
+        """Wait until the iframe content is loaded before interacting."""
+        self.frame.locator("#draggable").wait_for(state="visible")
+
     def draggable(self):
         return self.frame.locator("#draggable")
 

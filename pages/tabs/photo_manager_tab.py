@@ -2,6 +2,10 @@ class PhotoManagerTab:
     def __init__(self, frame_locator):
         self.frame = frame_locator
 
+    def wait_for_ready(self):
+        """Wait until the iframe content is loaded before interacting."""
+        self.frame.locator("#gallery").wait_for(state="visible")
+
     def trash_zone(self):
         return self.frame.locator("#trash")
 
@@ -16,7 +20,7 @@ class PhotoManagerTab:
 
     def drag_photo_to_trash(self, photo_index: int = 0):
         source = self.gallery_item_by_index(photo_index)
-        target = self.trash_zone()          # FIX: was self.trash_zone (missing parentheses)
+        target = self.trash_zone()
         source.drag_to(target)
 
     def count_gallery_item(self) -> int:
@@ -26,4 +30,4 @@ class PhotoManagerTab:
         return self.trash_items().count()
 
     def is_trash_visible(self) -> bool:
-        return self.trash_zone().is_visible()  # FIX: was self.trash_zone.is_visible() (missing parentheses)
+        return self.trash_zone().is_visible()

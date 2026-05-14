@@ -14,6 +14,7 @@ class TestPropagation:
         self.main_page.open()
         frame_locator = self.main_page.get_propagation_frame()
         self.tab = PropagationTab(frame_locator)
+        self.tab.wait_for_ready()  # Wait for iframe content before each test
 
     @allure.title("Draggable element is visible")
     def test_draggable_is_visible(self):

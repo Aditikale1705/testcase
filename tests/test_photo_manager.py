@@ -14,6 +14,7 @@ class TestPhotoManager:
         self.main_page.open()
         frame_locator = self.main_page.get_photo_manager_frame()
         self.tab = PhotoManagerTab(frame_locator)
+        self.tab.wait_for_ready()  # Wait for iframe content before each test
 
     @allure.title("Trash zone is visible on page load")
     def test_trash_zone_is_visible(self):

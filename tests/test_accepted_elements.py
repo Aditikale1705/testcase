@@ -14,6 +14,7 @@ class TestAcceptedElements:
         self.main_page.open()
         frame_locator = self.main_page.get_accepted_elements_frame()
         self.tab = AcceptedElementsTab(frame_locator)
+        self.tab.wait_for_ready()  # Wait for iframe content before each test
 
     @allure.title("Drop zone shows default text on page load")
     def test_drop_zone_default_text(self):
